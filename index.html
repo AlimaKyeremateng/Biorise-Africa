@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioRise Africa – Shop & Energy</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0faf2;
+      color: #1a3a2b;
+      line-height: 1.7;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    /* ----- ANIMATED BACKGROUND ----- */
+    .bg-animate {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(-45deg, #e2f3e6, #c6e6d4, #a6d6b0, #e2f3e6);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      opacity: 0.6;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ----- HEADER ----- */
+    header {
+      background: rgba(11, 59, 44, 0.92);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+      border-bottom: 2px solid rgba(125, 223, 154, 0.2);
+    }
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .logo i {
+      color: #7ddf9a;
+      margin-right: 10px;
+    }
+    nav a {
+      color: #d4f0d9;
+      margin-left: 24px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: 0.3s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    nav a:hover {
+      color: #fff;
+      border-bottom-color: #7ddf9a;
+    }
+    .cart-badge {
+      background: #ff6b4a;
+      color: #fff;
+      border-radius: 50%;
+      padding: 0 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-left: 4px;
+      display: inline-block;
+      min-width: 22px;
+      text-align: center;
+      line-height: 22px;
+    }
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    /* ----- HERO ----- */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: 3.6rem;
+      font-weight: 800;
+      color: #0b3b2c;
+      animation: fadeUp 1s ease;
+    }
+    .hero h1 i {
+      color: #1e7a54;
+    }
+    .hero .tagline {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #1a553a;
+      margin: 10px 0 16px;
+      animation: fadeUp 1.2s ease;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      font-size: 1.15rem;
+      color: #1e3a2b;
+      animation: fadeUp 1.4s ease;
+    }
+    .hero .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1.6s ease;
+    }
+    .btn {
+      display: inline-block;
+      background: #1e7a54;
+      color: #fff;
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 24px rgba(30, 122, 84, 0.35);
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(30, 122, 84, 0.45);
+      background: #0b4d33;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #1e7a54;
+      border: 2px solid #1e7a54;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #1e7a54;
+      color: #fff;
+    }
+    .btn i {
+      margin-right: 10px;
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- SECTIONS ----- */
+    section {
+      padding: 70px 0;
+    }
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #0b3b2c;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .section-title i {
+      color: #1e7a54;
+      margin-right: 14px;
+    }
+    .section-sub {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #2d5a44;
+      margin-bottom: 40px;
+    }
+
+    /* ----- GLASS CARDS ----- */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 32px rgba(0, 40, 20, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: 0.4s;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0, 40, 20, 0.15);
+    }
+
+    /* ----- HOW IT WORKS (steps) ----- */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 28px;
+    }
+    .step-card {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      padding: 30px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 6px 20px rgba(0, 40, 20, 0.06);
+      transition: 0.3s;
+    }
+    .step-card:hover {
+      transform: translateY(-8px);
+      border-color: #1e7a54;
+    }
+    .step-card i {
+      font-size: 3rem;
+      color: #1e7a54;
+      margin-bottom: 12px;
+    }
+    .step-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0b3b2c;
+    }
+
+    /* ----- SHOP (Products) ----- */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      margin-top: 10px;
+    }
+    .product-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      border-radius: 24px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 28px rgba(0, 40, 20, 0.08);
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: #1e7a54;
+      box-shadow: 0 16px 40px rgba(0, 40, 20, 0.15);
+    }
+    .product-card .emoji {
+      font-size: 3.6rem;
+      margin-bottom: 8px;
+    }
+    .product-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0b3b2c;
+    }
+    .product-card .price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #1e7a54;
+      margin: 8px 0 16px;
+    }
+    .product-card .price small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #2d5a44;
+    }
+    .product-card .btn-add {
+      background: #0b3b2c;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 0.95rem;
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .product-card .btn-add:hover {
+      background: #1e7a54;
+      transform: scale(1.02);
+    }
+
+    /* ----- CART SIDEBAR (Slide-in) ----- */
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      justify-content: flex-end;
+      animation: fadeIn 0.3s ease;
+    }
+    .cart-overlay.open {
+      display: flex;
+    }
+    .cart-panel {
+      background: #fff;
+      width: 420px;
+      max-width: 90vw;
+      height: 100%;
+      padding: 30px 24px;
+      overflow-y: auto;
+      box-shadow: -8px 0 40px rgba(0, 0, 0, 0.2);
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .cart-panel h2 {
+      font-size: 1.8rem;
+      color: #0b3b2c;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-panel .close-cart {
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #1a3a2b;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #e2efe6;
+    }
+    .cart-item .info {
+      flex: 1;
+    }
+    .cart-item .info h4 {
+      font-size: 1rem;
+      color: #0b3b2c;
+    }
+    .cart-item .info span {
+      font-size: 0.9rem;
+      color: #1e7a54;
+      font-weight: 600;
+    }
+    .cart-item .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cart-item .qty-control button {
+      background: #e6f5e9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #0b3b2c;
+    }
+    .cart-item .qty-control button:hover {
+      background: #1e7a54;
+      color: #fff;
+    }
+    .cart-item .qty-control .qty-num {
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+    }
+    .cart-total {
+      margin: 24px 0;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0b3b2c;
+      text-align: right;
+      border-top: 2px solid #1e7a54;
+      padding-top: 20px;
+    }
+    .cart-form label {
+      font-weight: 600;
+      display: block;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #0b3b2c;
+    }
+    .cart-form input,
+    .cart-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #c0d9c8;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: #f6fbf8;
+      font-family: 'Poppins', sans-serif;
+      margin-top: 4px;
+    }
+    .cart-form input:focus,
+    .cart-form textarea:focus {
+      border-color: #1e7a54;
+      outline: none;
+    }
+    .cart-form .btn {
+      width: 100%;
+      margin-top: 20px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    /* ----- DASHBOARD ----- */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .dash-item label {
+      font-weight: 600;
+      color: #0b3b2c;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .dash-item input[type="range"] {
+      width: 100%;
+      accent-color: #1e7a54;
+      height: 8px;
+      border-radius: 8px;
+      background: #d4e8db;
+    }
+    .dash-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0b3b2c;
+      background: #e6f5e9;
+      padding: 2px 20px;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 6px;
+    }
+    .dash-stat {
+      background: rgba(230, 245, 233, 0.8);
+      backdrop-filter: blur(4px);
+      padding: 18px;
+      border-radius: 16px;
+      text-align: center;
+      border-left: 6px solid #1e7a54;
+    }
+    .dash-stat span {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #0b3b2c;
+      display: block;
+    }
+
+    /* ----- COSTING (tables) ----- */
+    .cost-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .cost-box {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(4px);
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .cost-box h3 {
+      text-align: center;
+      color: #0b3b2c;
+      margin-bottom: 16px;
+      font-size: 1.4rem;
+    }
+    .cost-box h3 i {
+      color: #1e7a54;
+    }
+    .cost-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .cost-table th {
+      background: #1e7a54;
+      color: #fff;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .cost-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #d4e8da;
+    }
+    .cost-table input {
+      width: 60px;
+      padding: 4px 6px;
+      border: 2px solid #c0d9c8;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      background: #f6fbf8;
+      font-family: 'Poppins', sans-serif;
+    }
+    .cost-table input:focus {
+      border-color: #1e7a54;
+      outline: none;
+    }
+    .total-row {
+      background: rgba(11, 59, 44, 0.08);
+      font-weight: 700;
+    }
+    .total-row td {
+      font-size: 1.1rem;
+    }
+    .currency-toggle {
+      text-align: right;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .currency-toggle button {
+      background: #e6f5e9;
+      border: 2px solid #1e7a54;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #0b3b2c;
+      transition: 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .currency-toggle button.active {
+      background: #1e7a54;
+      color: #fff;
+    }
+
+    /* ----- TRACKER ----- */
+    .tracker-form {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      padding: 32px 36px;
+      border-radius: 24px;
+      max-width: 600px;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .tracker-form label {
+      font-weight: 600;
+      display: block;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      color: #0b3b2c;
+    }
+    .tracker-form input,
+    .tracker-form select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #c0d9c8;
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #f6fbf8;
+      font-family: 'Poppins', sans-serif;
+    }
+    .tracker-form input:focus,
+    .tracker-form select:focus {
+      border-color: #1e7a54;
+      outline: none;
+    }
+
+    /* ----- IMPACT ----- */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 28px;
+      text-align: center;
+    }
+    .impact-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(4px);
+      padding: 30px 16px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: 0.3s;
+    }
+    .impact-card:hover {
+      transform: translateY(-4px);
+      border-color: #1e7a54;
+    }
+    .impact-card i {
+      font-size: 3rem;
+      color: #1e7a54;
+      margin-bottom: 8px;
+    }
+    .impact-card .num {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0b3b2c;
+    }
+
+    /* ============================================================ */
+    /*  NEW: FOOTER WITH ABOUT SECTION (Inspiration & Determination)  */
+    /* ============================================================ */
+    footer {
+      background: #0b3b2c;
+      color: #d4f0d9;
+      padding: 50px 0 30px;
+      margin-top: 20px;
+      border-top: 4px solid #1e7a54;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+    .footer-grid h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #7ddf9a;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+    .footer-grid h3 i {
+      margin-right: 10px;
+      color: #a3e4b0;
+    }
+    .footer-grid p {
+      font-size: 0.98rem;
+      line-height: 1.8;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+    .footer-grid .highlight {
+      color: #7ddf9a;
+      font-weight: 600;
+    }
+    .footer-grid .quote {
+      font-style: italic;
+      border-left: 4px solid #7ddf9a;
+      padding-left: 18px;
+      margin-top: 14px;
+      opacity: 0.95;
+    }
+    .footer-grid ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-grid ul li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-grid ul li i {
+      color: #7ddf9a;
+      width: 20px;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(125, 223, 154, 0.2);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-bottom .heart {
+      color: #ff6b4a;
+    }
+
+    /* Responsive Footer */
+    @media (max-width: 850px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      .footer-grid .about-col {
+        grid-column: 1 / -1; /* Make the about column full width */
+      }
+    }
+    @media (max-width: 500px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+      .footer-grid .about-col {
+        grid-column: auto;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* ----- RESPONSIVE (General) ----- */
+    @media (max-width: 850px) {
+      .cost-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .dash-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      nav.open {
+        display: flex;
+      }
+      nav a {
+        margin-left: 0;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .hero .tagline {
+        font-size: 1.2rem;
+      }
+      .shop-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cart-panel {
+        width: 100%;
+        max-width: 100vw;
+      }
+    }
+    @media (max-width: 480px) {
+      .shop-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .container {
+        padding: 0 16px;
+      }
+      .tracker-form {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-animate"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container header-flex">
+      <div class="logo"><i class="fas fa-leaf"></i> BioRise Africa</div>
+      <div class="hamburger" onclick="toggleNav()"><i class="fas fa-bars"></i></div>
+      <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#how">How It Works</a>
+        <a href="#shop">Shop</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#costing">Costing</a>
+        <a href="#impact">Impact</a>
+        <a href="#" onclick="openCart(event)" style="font-weight:700; color:#7ddf9a;">
+          <i class="fas fa-shopping-cart"></i> Cart <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h1><i class="fas fa-recycle"></i> Waste to Watts</h1>
+      <div class="tagline">Turn farm waste into fuel, jobs &amp; income</div>
+      <p>We build low-cost briquette machines from scrap. Save trees, reduce smoke, and power communities across Ghana. <strong>Now selling briquettes &amp; machines!</strong></p>
+      <div class="btn-group">
+        <a href="#shop" class="btn"><i class="fas fa-store"></i> Visit Our Shop</a>
+        <a href="#costing" class="btn btn-outline"><i class="fas fa-calculator"></i> Compare Costs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="how">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-cogs"></i> How It Works</h2>
+      <p class="section-sub">Simple 4-step process – no electricity needed</p>
+      <div class="steps-grid">
+        <div class="step-card"><i class="fas fa-sun"></i><h3>1. Dry</h3><p>Sun-dry maize stalks, rice husks, or cassava peels (2–3 days)</p></div>
+        <div class="step-card"><i class="fas fa-hammer"></i><h3>2. Crush</h3><p>Break into small pieces using a manual grinder or mortar</p></div>
+        <div class="step-card"><i class="fas fa-compress-alt"></i><h3>3. Press</h3><p>Compress with a manual lever or bicycle-powered press</p></div>
+        <div class="step-card"><i class="fas fa-fire"></i><h3>4. Burn</h3><p>Air-dry for 1 week – burns hotter &amp; longer than charcoal!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SHOP SECTION ===== -->
+  <section id="shop" style="background: rgba(255,255,255,0.2);">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-store"></i> Our Online Shop</h2>
+      <p class="section-sub">Buy clean energy products and support the circular economy</p>
+      <div class="shop-grid" id="productGrid">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section id="dashboard">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-chart-line"></i> Live Impact Dashboard</h2>
+      <p class="section-sub">Slide to estimate your community's daily savings</p>
+      <div class="dash-grid glass-card">
+        <div class="dash-item">
+          <label><i class="fas fa-tractor"></i> Waste Input (kg/day)</label>
+          <input type="range" id="wasteInput" min="10" max="300" value="80" oninput="updateDash()" />
+          <span class="dash-value" id="wasteDisplay">80 kg</span>
+        </div>
+        <div class="dash-item">
+          <label><i class="fas fa-cube"></i> Briquettes Produced (kg/day)</label>
+          <input type="range" id="briqOutput" min="5" max="150" value="40" oninput="updateDash()" />
+          <span class="dash-value" id="briqDisplay">40 kg</span>
+        </div>
+        <div class="dash-stat"><i class="fas fa-tree" style="font-size:2rem;color:#1e7a54;"></i><span id="treesSaved">12</span>Trees saved per year</div>
+        <div class="dash-stat"><i class="fas fa-users" style="font-size:2rem;color:#1e7a54;"></i><span id="jobsCreated">3</span>Jobs created per machine</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COSTING ===== -->
+  <section id="costing">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-coins"></i> Build Cost Estimator</h2>
+      <p class="section-sub">Compare the Briquette Machine vs. Mini Gasifier – adjust quantities &amp; prices</p>
+      <div class="currency-toggle">
+        <button id="btnGHS" class="active" onclick="setCurrency('GHS')">🇬🇭 GHS</button>
+        <button id="btnUSD" onclick="setCurrency('USD')">🇺🇸 USD</button>
+      </div>
+      <div class="cost-wrapper">
+        <!-- Briquette Machine -->
+        <div class="cost-box">
+          <h3><i class="fas fa-cube"></i> Briquette Press</h3>
+          <table class="cost-table" id="briqTable">
+            <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td>Metal drum (20L)</td><td><input class="qty" type="number" value="1" min="0" step="1" oninput="updateCosts()" /></td><td><input class="price" type="number" value="120" min="0" step="10" oninput="updateCosts()" /></td><td class="item-total">120</td></tr>
+              <tr><td>Steel rod / lever</td><td><input class="qty" type="number" value="2" min="0" step="1" oninput="updateCosts()" /></td><td><input class="price" type="number" value="45" min="0" step="5" oninput="updateCosts()" /></td><td class="item-total">90</td></tr>
+              <tr><td>Scrap metal plate</td><td><input class="qty" type="number" value="1" min="0" step="1" oninput="updateCosts()" /></td><td><input class="price" type="number" value="80" min="0" step="10" oninput="updateCosts()" /></td><td class="item-total">80</td></tr>
+              <tr><td>Welding + labour</td><td><input class="qty" type="number" value="1" min="0" step="1" oninput="updateCosts()" /></td><td><input class="price" type="number" value="150" min="0" step="20" oninput="updateCosts()" /></td><td class="item-total">150</td></tr>
+              <tr><td>Bicycle pedal add-on</td><td><input class="qty" type="number" value="0" min="0" step="1" oninput="updateCosts()" /></td><td><input class="price" type="number" value="200" min="0" step="20" oninput="updateCosts()" /></td><td class="item-total">0</td></tr>
+              <tr class="total-row"><td colspan="3" style="text-align:right;">Total</td><td id="briqTotal">440 GHS</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Mini Gasifier -->
+        <div class="cost-box">
+          <h3><i class="fas fa-fire"></i> Mini Gasifier</h3>
+          <table class="cost-table" id="gasTable">
+            <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td>Large metal drum (50L)</td><td><input class="qty" type="number" value="1" min="0" step="1" oninput="updateCosts()" /></td><td><input class="price" type="number" value="250" min="0" step="20" oninput="updateCosts()" /></td><td class="item-total">250</td></tr>
+              <tr><td>Pipe &amp; fittings</td><td><input class="qty" type="number" value="1" min="0" step="1" oninput="updateCosts()" /></td><td><input class="price" type="number" value="180" min="0" step="20" oninput="updateCosts()" /></td><td class="item-total">180</td></tr>
+              <tr><td>Small fan (12V)</td><td><input class="qty" type="number" value="1" min="0" step="1" oninput="updateCosts()" /></td><td><input class="price" type="number" value="100" min="0" step="10" oninput="updateCosts()" /></td><td class="item-total">100</td></tr>
+              <tr><td>Filter (sand/charcoal)</td><td><input class="qty" type="number" value="1" min="0" step="1" oninput="updateCosts()" /></td><td><input class="price" type="number" value="70" min="0" step="10" oninput="updateCosts()" /></td><td class="item-total">70</td></tr>
+              <tr><td>Welding + labour</td><td><input class="qty" type="number" value="1" min="0" step="1" oninput="updateCosts()" /></td><td><input class="price" type="number" value="250" min="0" step="20" oninput="updateCosts()" /></td><td class="item-total">250</td></tr>
+              <tr class="total-row"><td colspan="3" style="text-align:right;">Total</td><td id="gasTotal">850 GHS</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="margin-top:28px; background:rgba(255,255,255,0.8); backdrop-filter:blur(4px); padding:18px 28px; border-radius:20px; border-left:6px solid #1e7a54;">
+        <i class="fas fa-lightbulb" style="color:#1e7a54; margin-right:14px;"></i>
+        <strong>Pro Tip:</strong> Start with the briquette press – it's cheapest and easiest to build. Upgrade to the gasifier later with profits from selling briquettes!
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IMPACT ===== -->
+  <section id="impact" style="background: rgba(255,255,255,0.2);">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-heart"></i> Community Impact</h2>
+      <p class="section-sub">Every machine creates a ripple effect</p>
+      <div class="impact-grid">
+        <div class="impact-card"><i class="fas fa-tree"></i><div class="num">120+</div><p>Trees saved per year</p></div>
+        <div class="impact-card"><i class="fas fa-briefcase"></i><div class="num">3–5</div><p>Direct jobs created</p></div>
+        <div class="impact-card"><i class="fas fa-smog"></i><div class="num">60%</div><p>Less smoke than charcoal</p></div>
+        <div class="impact-card"><i class="fas fa-hand-holding-usd"></i><div class="num">2x</div><p>Income boost for women</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WASTE TRACKER (Bonus) ===== -->
+  <section id="tracker">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Waste Collection Tracker</h2>
+      <p class="section-sub">Log farm waste deliveries – turn data into impact</p>
+      <form class="tracker-form" id="trackerForm">
+        <label for="farmerName">Farmer / Community</label>
+        <input type="text" id="farmerName" placeholder="e.g. Abena's Farm" required />
+        <label for="wasteType">Waste Type</label>
+        <select id="wasteType">
+          <option>Maize stalks</option><option>Rice husks</option><option>Coconut shells</option>
+          <option>Cassava peels</option><option>Sawdust</option><option>Other</option>
+        </select>
+        <label for="wasteKg">Amount (kg)</label>
+        <input type="number" id="wasteKg" placeholder="e.g. 50" min="1" required />
+        <label for="collectionDate">Date</label>
+        <input type="date" id="collectionDate" required />
+        <button type="submit" class="btn" style="width:100%; margin-top:18px;"><i class="fas fa-save"></i> Log Entry</button>
+      </form>
+      <div id="trackerFeedback" style="margin-top:24px; text-align:center; font-weight:600; color:#1e7a54;"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ===== UPDATED FOOTER WITH ABOUT / INSPIRATION ===== -->
+  <!-- ============================================================ -->
+  <footer>
+    <div class="container">
+      <!-- Footer Grid: About | Quick Links | Values -->
+      <div class="footer-grid">
+        <!-- Column 1: About & Inspiration (The "Why") -->
+        <div class="about-col">
+          <h3><i class="fas fa-seedling"></i> Alima's Story</h3>
+          <p>
+            <strong>BioRise Africa</strong> was born from a deep frustration I felt every day. 
+            I watched farmers burn mountains of maize stalks and rice husks – filling the air with thick smoke – 
+            while families struggled to buy expensive charcoal, which meant more trees were being cut down.
+          </p>
+          <p>
+            That image stuck with me. I knew there had to be a way to turn this <span class="highlight">waste into wealth</span>. 
+            My determination is to build simple, affordable machines that empower women and youth to reclaim waste 
+            as a resource. By doing this, we save our forests, create jobs, and bring clean cooking energy to every village.
+          </p>
+          <div class="quote">
+            <i class="fas fa-quote-left" style="color:#7ddf9a; margin-right:8px;"></i> 
+            I believe the solution to Africa's energy problem lies right in our farmlands. 
+            We just need the courage to build it. 
+            <i class="fas fa-quote-right" style="color:#7ddf9a; margin-left:8px;"></i>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h3><i class="fas fa-compass"></i> Explore</h3>
+          <ul>
+            <li><i class="fas fa-chevron-right"></i> <a href="#shop" style="color:#d4f0d9; text-decoration:none;">Shop Products</a></li>
+            <li><i class="fas fa-chevron-right"></i> <a href="#costing" style="color:#d4f0d9; text-decoration:none;">Build Your Own</a></li>
+            <li><i class="fas fa-chevron-right"></i> <a href="#tracker" style="color:#d4f0d9; text-decoration:none;">Log Waste</a></li>
+            <li><i class="fas fa-chevron-right"></i> <a href="#impact" style="color:#d4f0d9; text-decoration:none;">Our Impact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Core Values -->
+        <div>
+          <h3><i class="fas fa-star"></i> Our Promise</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Affordable &amp; Local</li>
+            <li><i class="fas fa-check-circle"></i> Job Creation</li>
+            <li><i class="fas fa-check-circle"></i> Zero Waste Philosophy</li>
+            <li><i class="fas fa-check-circle"></i> Women-Led Innovation</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <span><i class="fas fa-leaf" style="color:#7ddf9a;"></i> BioRise Africa – Built for Ghanaian communities</span>
+        <span>Made with <i class="fas fa-heart heart"></i> and determination</span>
+        <span>Open-source &amp; Free to Adapt</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART OVERLAY (Sidebar) ===== -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+      <h2><i class="fas fa-shopping-cart"></i> Your Order <button class="close-cart" onclick="closeCart()">&times;</button></h2>
+      <div id="cartItemsList">
+        <p style="color:#2d5a44; text-align:center; padding:30px 0;">Your cart is empty.</p>
+      </div>
+      <div class="cart-total" id="cartTotalDisplay">Total: 0 GHS</div>
+      <form class="cart-form" id="orderForm">
+        <label for="custName">Full Name</label>
+        <input type="text" id="custName" placeholder="e.g. Alima Mensah" required />
+        <label for="custPhone">Phone Number</label>
+        <input type="tel" id="custPhone" placeholder="e.g. 024 123 4567" required />
+        <label for="custVillage">Village / Town</label>
+        <input type="text" id="custVillage" placeholder="e.g. Kumasi" required />
+        <label for="custNotes">Delivery Notes (optional)</label>
+        <textarea id="custNotes" rows="2" placeholder="Special instructions..."></textarea>
+        <button type="submit" class="btn"><i class="fas fa-check-circle"></i> Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // 1. NAV TOGGLE
+    // ============================================================
+    function toggleNav() {
+      document.getElementById('navbar').classList.toggle('open');
+    }
+    document.querySelectorAll('nav a').forEach(l => l.addEventListener('click', () => {
+      document.getElementById('navbar').classList.remove('open');
+    }));
+
+    // ============================================================
+    // 2. SHOP PRODUCTS & CART LOGIC
+    // ============================================================
+    const products = [
+      { id: 1, name: '10kg Briquettes', price: 40, emoji: '🪵', desc: 'Clean-burning, lasts longer than charcoal.' },
+      { id: 2, name: '50kg Bag of Briquettes', price: 180, emoji: '📦', desc: 'Bulk savings – perfect for restaurants.' },
+      { id: 3, name: 'Manual Briquette Press', price: 1200, emoji: '⚙️', desc: 'Build your own fuel business!' },
+      { id: 4, name: 'Training Workshop', price: 250, emoji: '🎓', desc: 'Learn to build & sell briquettes.' }
+    ];
+
+    let cart = [];
+    let currentCurrency = 'GHS';
+    const rates = { GHS: 1, USD: 0.065 };
+
+    // Render products
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="emoji">${p.emoji}</div>
+          <h3>${p.name}</h3>
+          <div class="price" data-base="${p.price}">${getCurrencySymbol()}${(p.price * rates[currentCurrency]).toFixed(0)} <small>${currentCurrency}</small></div>
+          <p style="font-size:0.9rem; color:#2d5a44; margin-bottom:14px;">${p.desc}</p>
+          <button class="btn-add" onclick="addToCart(${p.id})"><i class="fas fa-plus-circle"></i> Add to Cart</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function getCurrencySymbol() {
+      return currentCurrency === 'GHS' ? 'GHS ' : '$';
+    }
+
+    // Add to cart
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      // Flash feedback
+      const btn = document.querySelector(`.product-card .btn-add`);
+      if (btn) {
+        btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+        setTimeout(() => btn.innerHTML = '<i class="fas fa-plus-circle"></i> Add to Cart', 1000);
+      }
+    }
+
+    // Update cart sidebar & badge
+    function updateCartUI() {
+      const badge = document.getElementById('cartCount');
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      badge.textContent = totalItems;
+
+      const list = document.getElementById('cartItemsList');
+      if (cart.length === 0) {
+        list.innerHTML = '<p style="color:#2d5a44; text-align:center; padding:30px 0;">Your cart is empty.</p>';
+        document.getElementById('cartTotalDisplay').textContent = `Total: ${getCurrencySymbol()}0 ${currentCurrency}`;
+        return;
+      }
+
+      let html = '';
+      let grandTotal = 0;
+      cart.forEach(item => {
+        const itemTotal = item.price * item.qty * rates[currentCurrency];
+        grandTotal += itemTotal;
+        html += `
+          <div class="cart-item">
+            <div class="info">
+              <h4>${item.emoji} ${item.name}</h4>
+              <span>${getCurrencySymbol()}${(item.price * rates[currentCurrency]).toFixed(0)} each</span>
+            </div>
+            <div class="qty-control">
+              <button onclick="changeQty(${item.id}, -1)">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)">+</button>
+              <button onclick="removeItem(${item.id})" style="background:none; border:none; color:#c0392b; font-size:1.2rem; margin-left:6px;">&times;</button>
+            </div>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+      document.getElementById('cartTotalDisplay').textContent = `Total: ${getCurrencySymbol()}${grandTotal.toFixed(0)} ${currentCurrency}`;
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    // Open / Close Cart
+    function openCart(e) {
+      if (e) e.preventDefault();
+      document.getElementById('cartOverlay').classList.add('open');
+    }
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.remove('open');
+    }
+    // Close on overlay click
+    document.getElementById('cartOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeCart();
+    });
+
+    // Order form submission
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert('Your cart is empty! Add some items first.');
+        return;
+      }
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const village = document.getElementById('custVillage').value.trim();
+      if (!name || !phone || !village) {
+        alert('Please fill in your full name, phone, and village.');
+        return;
+      }
+
+      let orderSummary = '🛒 *BioRise Africa Order*\n\n';
+      let total = 0;
+      cart.forEach(item => {
+        const subtotal = item.price * item.qty * rates[currentCurrency];
+        total += subtotal;
+        orderSummary += `${item.emoji} ${item.name} x${item.qty} = ${getCurrencySymbol()}${subtotal.toFixed(0)}\n`;
+      });
+      orderSummary += `\n💰 *Total: ${getCurrencySymbol()}${total.toFixed(0)} ${currentCurrency}*\n`;
+      orderSummary += `\n👤 Name: ${name}\n📞 Phone: ${phone}\n📍 Village: ${village}`;
+      const notes = document.getElementById('custNotes').value.trim();
+      if (notes) orderSummary += `\n📝 Notes: ${notes}`;
+      orderSummary += `\n\n🙏 Thank you for supporting clean energy!`;
+
+      // Show confirmation
+      alert(`✅ Order Placed Successfully!\n\n${orderSummary}\n\n📲 Send this summary to us via WhatsApp to confirm delivery.`);
+      
+      // Reset cart & form
+      cart = [];
+      updateCartUI();
+      document.getElementById('orderForm').reset();
+      closeCart();
+    });
+
+    // ============================================================
+    // 3. DASHBOARD
+    // ============================================================
+    function updateDash() {
+      const w = document.getElementById('wasteInput').value;
+      const b = document.getElementById('briqOutput').value;
+      document.getElementById('wasteDisplay').textContent = w + ' kg';
+      document.getElementById('briqDisplay').textContent = b + ' kg';
+      document.getElementById('treesSaved').textContent = Math.round(b * 365 / 50);
+      document.getElementById('jobsCreated').textContent = Math.max(1, Math.round(b / 30));
+    }
+    updateDash();
+
+    // ============================================================
+    // 4. COST CALCULATOR with Currency
+    // ============================================================
+    function setCurrency(curr) {
+      currentCurrency = curr;
+      document.getElementById('btnGHS').classList.toggle('active', curr === 'GHS');
+      document.getElementById('btnUSD').classList.toggle('active', curr === 'USD');
+      renderProducts();
+      updateCosts();
+      updateCartUI();
+    }
+
+    function updateCosts() {
+      const symbol = currentCurrency === 'GHS' ? 'GHS' : 'USD';
+      const rate = rates[currentCurrency];
+
+      let briqTotal = 0;
+      const briqRows = document.querySelectorAll('#briqTable tbody tr:not(.total-row)');
+      briqRows.forEach(row => {
+        const qty = parseFloat(row.querySelector('.qty').value) || 0;
+        const price = parseFloat(row.querySelector('.price').value) || 0;
+        const total = qty * price * rate;
+        row.querySelector('.item-total').textContent = total.toFixed(0);
+        briqTotal += total;
+      });
+      document.getElementById('briqTotal').textContent = briqTotal.toFixed(0) + ' ' + symbol;
+
+      let gasTotal = 0;
+      const gasRows = document.querySelectorAll('#gasTable tbody tr:not(.total-row)');
+      gasRows.forEach(row => {
+        const qty = parseFloat(row.querySelector('.qty').value) || 0;
+        const price = parseFloat(row.querySelector('.price').value) || 0;
+        const total = qty * price * rate;
+        row.querySelector('.item-total').textContent = total.toFixed(0);
+        gasTotal += total;
+      });
+      document.getElementById('gasTotal').textContent = gasTotal.toFixed(0) + ' ' + symbol;
+    }
+    renderProducts();
+    updateCosts();
+
+    // ============================================================
+    // 5. WASTE TRACKER
+    // ============================================================
+    document.getElementById('trackerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('farmerName').value.trim();
+      const type = document.getElementById('wasteType').value;
+      const kg = document.getElementById('wasteKg').value;
+      const date = document.getElementById('collectionDate').value;
+      if (!name || !kg || !date) {
+        document.getElementById('trackerFeedback').innerHTML = '<span style="color:#c0392b;">⚠️ Please fill all fields.</span>';
+        return;
+      }
+      document.getElementById('trackerFeedback').innerHTML =
+        '✅ Logged <strong>' + kg + ' kg</strong> of <strong>' + type + '</strong> from <strong>' + name + '</strong> on ' + date + '. Data saved! 🌱';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
